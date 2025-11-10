@@ -1,0 +1,3 @@
+## Correr
+
+symfony serve

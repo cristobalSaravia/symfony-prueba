@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Courses{% endblock %}
+
+{% block body %}
+    <h1>Courses</h1>
+
+    <h2>Add New Course</h2>
+
+    {{ form_start(form) }}
+        {{ form_row(form.title) }}
+        {{ form_row(form.description) }}
+        <button type="submit">Save</button>
+    {{ form_end(form) }}
+
+    <hr>
+
+    <h2>All Courses</h2>
+    {% if courses is empty %}
+        <p>No courses found.</p>
+    {% else %}
+        <ul>
+            {% for course in courses %}
+                <li>
+                    <strong>{{ course.title }}</strong><br>
+                    {{ course.description }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}
